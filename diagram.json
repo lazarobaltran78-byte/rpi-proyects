@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "author": "Santiago Malpartida",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "id": "esp",
+      "type": "board-esp32-devkit-c-v4",
+      "left": 0,
+      "top": 0,
+      "attrs": {}
+    },
+    {
+      "id": "mpu",
+      "type": "wokwi-mpu6050",
+      "left": 220,
+      "top": 80,
+      "attrs": { "i2cAddress": "0x68" }
+    },
+    {
+      "id": "wifi",
+      "type": "wokwi-wifi-ap",
+      "left": -140,
+      "top": 80,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    ["esp:3V3",  "mpu:VCC", "red",    []],
+    ["esp:GND.1","mpu:GND", "black",  []],
+    ["esp:21",   "mpu:SDA", "blue",   []],
+    ["esp:22",   "mpu:SCL", "yellow", []]
+  ]
+}
